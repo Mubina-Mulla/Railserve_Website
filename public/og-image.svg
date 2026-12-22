@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#103D30" />
+  <circle cx="1050" cy="120" r="360" fill="#145A43" opacity="0.55" />
+  <circle cx="140" cy="560" r="280" fill="#1B6E52" opacity="0.28" />
+  <path d="M0 470C280 410 560 510 1200 390" stroke="#DCEBE1" stroke-width="2" opacity="0.18" />
+  <path d="M0 510C320 450 640 545 1200 430" stroke="#DCEBE1" stroke-width="1.5" opacity="0.12" />
+  <circle cx="136" cy="168" r="46" fill="#FFFFFF" />
+  <path d="M108 176C120 156 142 146 165 150" stroke="#145A43" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M116 172L133 153C137 148 144 147 153 148.5L162 151.5C165 152.4 166 155.3 163.5 157.5L149 170C144 173.5 137 175 126 175H119C116.5 175 115 173.6 116 172Z" fill="#145A43" />
+  <path d="M140 151.5L153 153.5L146 161.5L137 161L140 151.5Z" fill="#DCEBE1" />
+  <circle cx="122" cy="190" r="3" fill="#145A43" />
+  <circle cx="136" cy="190" r="3" fill="#145A43" opacity="0.7" />
+  <circle cx="150" cy="190" r="3" fill="#145A43" opacity="0.45" />
+  <text x="206" y="182" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">RailEase</text>
+  <text x="90" y="310" fill="#DCEBE1" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3.5">RAILWAY SERVICES, SIMPLIFIED</text>
+  <text x="90" y="390" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">One Platform.</text>
+  <text x="90" y="472" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">Multiple Railway Services.</text>
+  <text x="90" y="556" fill="#DCEBE1" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="400">www.railease.in  •  info@railease.in</text>
+</svg>

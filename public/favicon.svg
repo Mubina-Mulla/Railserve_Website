@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="RailEase">
+  <circle cx="32" cy="32" r="30" fill="#145A43" />
+  <circle cx="32" cy="32" r="26" fill="#FFFFFF" />
+  <!-- Sleek green railway swoosh -->
+  <path d="M13 38C21 25 36 18 52 21" stroke="#145A43" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M11 43C20 35 37 31 53 33" stroke="#103D30" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+  <!-- Modern high-speed train nose silhouette -->
+  <path d="M18 35L30 22C33 19 38 18 44 19L50 21C52 21.6 52.5 23.6 51 25L41 34C38 36 33 37 26 37H20C18.3 37 17.2 36.1 18 35Z" fill="#145A43" />
+  <path d="M35 21.2L44.5 22.8C45.3 22.9 45.5 23.9 44.8 24.4L39.5 28L33 27.5L35 21.2Z" fill="#DCEBE1" />
+  <path d="M22 33.5H36.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
+  <!-- Connected service track dots -->
+  <circle cx="22" cy="46.5" r="2.2" fill="#145A43" />
+  <circle cx="32" cy="46.5" r="2.2" fill="#145A43" opacity="0.72" />
+  <circle cx="42" cy="46.5" r="2.2" fill="#145A43" opacity="0.48" />
+</svg>
