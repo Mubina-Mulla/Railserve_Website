@@ -1,29 +1,29 @@
-import { motion } from 'framer-motion';
-import { Compass, Send, BellRing } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
-import { PREMIUM_EASE, StaggerGroup, StaggerItem } from '../components/Reveal';
+import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal';
 
 const STEPS = [
   {
     number: '01',
-    title: 'Choose a Service',
+    label: 'STEP 1',
+    title: 'Explore a Service',
     description:
-      'Explore the planned railway convenience and support services offered by RailEase and review each service’s current status.',
-    icon: Compass,
+      'Browse porter assistance, food on seat, travel essentials, wheelchair support, medicine care, and parcel pickup & drop.',
+    isRed: false,
   },
   {
     number: '02',
-    title: 'Submit a Request',
+    label: 'STEP 2',
+    title: 'Service Launch Announcement',
     description:
-      'Submit an enquiry today—or a service request when a specific service is officially confirmed and enabled.',
-    icon: Send,
+      'Official updates will be shared once applicable permissions and operational readiness are confirmed.',
+    isRed: false,
   },
   {
     number: '03',
-    title: 'Receive Updates',
+    label: 'STEP 3',
+    title: 'Use After Launch',
     description:
-      'Get relevant updates, responses, and status notifications through approved RailEase communication channels.',
-    icon: BellRing,
+      'Once launched, eligible services will become available smoothly through approved RailEase channels.',
+    isRed: true,
   },
 ];
 
@@ -31,74 +31,56 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden border-y border-[#E3EDE6] bg-[#F1F6F2] py-20 sm:py-24 lg:py-28"
+      className="flex min-h-[calc(100svh-73px)] items-center bg-white py-12 md:py-16"
     >
-      {/* Subtle radial dot pattern */}
-      <div
-        className="route-grid-pattern pointer-events-none absolute inset-0 opacity-55"
-        aria-hidden="true"
-      />
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6">
+        <Reveal className="flex max-w-2xl flex-col gap-1">
+          <span className="text-[12px] font-semibold uppercase tracking-[0.6px] text-[#0E5A1E]">
+            Future Concept • Under Development
+          </span>
+          <h2 className="font-display text-[28px] leading-[34px] font-bold tracking-[-0.2px] text-[#1A1C19] text-balance md:text-[36px] md:leading-[44px]">
+            How RailEase Will Work
+          </h2>
+          <p className="mt-1 text-[16px] leading-[24px] text-[#4B524A] text-pretty">
+            An illustrative three-step concept of how services may work after
+            official launch. Active booking is not yet enabled.
+          </p>
+        </Reveal>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="Simple, Transparent & Easy to Follow"
-          description="Accessing information and submitting enquiries with RailEase is designed around three straightforward steps."
-        />
-
-        <div className="relative mt-16">
-          {/* Desktop animated connecting track line */}
+        {/* Railway Route-Line Stepper */}
+        <div className="relative">
           <div
-            className="pointer-events-none absolute top-[54px] right-[16%] left-[16%] hidden h-[2px] overflow-hidden rounded-full bg-[#DCEBE1] md:block"
+            className="pointer-events-none absolute top-11 right-12 left-12 z-0 hidden h-0.5 bg-[#DEDAD0] md:block"
             aria-hidden="true"
-          >
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 1.05, delay: 0.15, ease: PREMIUM_EASE }}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#145A43]/35 via-[#145A43] to-[#145A43]/35"
-            />
-          </div>
+          />
 
           <StaggerGroup
-            stagger={0.14}
-            className="relative grid gap-7 md:grid-cols-3 md:gap-8"
+            stagger={0.09}
+            className="relative z-10 grid grid-cols-1 gap-6 md:grid-cols-3"
           >
-            {STEPS.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <StaggerItem key={step.number} className="relative">
-                  {/* Mobile vertical connector */}
-                  {index < STEPS.length - 1 && (
-                    <div
-                      className="pointer-events-none absolute -bottom-7 left-1/2 h-7 w-[2px] -translate-x-1/2 bg-[#CFE2D5] md:hidden"
-                      aria-hidden="true"
-                    />
-                  )}
-
-                  <div className="group flex h-full flex-col items-center rounded-[20px] border border-[#DCEBE1] bg-white px-7 py-8 text-center shadow-[var(--shadow-card)] transition-all duration-300 ease-premium hover:-translate-y-1 hover:border-[#145A43]/35 hover:shadow-[var(--shadow-card-hover)]">
-                    {/* Numbered circular icon node */}
-                    <div className="relative flex h-[74px] w-[74px] items-center justify-center rounded-full border-4 border-[#F1F6F2] bg-[#145A43] text-white shadow-[0_12px_28px_-10px_rgba(20,90,67,0.52)] transition-transform duration-300 ease-premium group-hover:scale-105">
-                      <Icon className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" />
-                      <span className="absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#103D30] font-display text-[0.7rem] font-bold text-[#DCEBE1]">
-                        {step.number}
-                      </span>
-                    </div>
-
-                    <p className="mt-6 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#145A43]">
-                      Step {step.number}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-[1.28rem] font-bold tracking-[-0.02em] text-[#103D30]">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 text-[0.95rem] leading-[1.68] text-[#66756C]">
-                      {step.description}
-                    </p>
+            {STEPS.map((step) => (
+              <StaggerItem key={step.number} className="h-full">
+                <div className="flex h-full flex-col gap-4 rounded-[12px] border border-[#DEDAD0] bg-white p-6 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`tabular-nums inline-flex h-10 w-10 items-center justify-center rounded-full text-[14px] font-semibold text-white ${step.isRed ? 'bg-[#C81E1E]' : 'bg-[#0E5A1E]'
+                        }`}
+                    >
+                      {step.number}
+                    </span>
+                    <span className="text-[12px] font-semibold uppercase tracking-[0.5px] text-[#4B524A]">
+                      {step.label}
+                    </span>
                   </div>
-                </StaggerItem>
-              );
-            })}
+                  <h3 className="font-display text-[20px] leading-[28px] font-semibold text-[#1A1C19]">
+                    {step.title}
+                  </h3>
+                  <p className="text-[14px] leading-[20px] text-[#4B524A] text-pretty">
+                    {step.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
           </StaggerGroup>
         </div>
       </div>

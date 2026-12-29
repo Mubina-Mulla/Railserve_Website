@@ -2,8 +2,9 @@ import {
   Luggage,
   UtensilsCrossed,
   ShoppingBag,
-  PackagePlus,
-  Truck,
+  Accessibility,
+  HeartPulse,
+  Package,
   TrainFront,
 } from 'lucide-react';
 
@@ -11,8 +12,9 @@ const ICON_MAP = {
   Luggage,
   UtensilsCrossed,
   ShoppingBag,
-  PackagePlus,
-  Truck,
+  Accessibility,
+  HeartPulse,
+  Package,
   TrainFront,
 };
 

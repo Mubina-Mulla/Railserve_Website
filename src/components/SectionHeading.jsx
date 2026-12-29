@@ -1,7 +1,12 @@
 import { Reveal } from './Reveal';
 
+/**
+ * Station-nameboard-inspired bilingual section heading.
+ * Combines selective Hindi Devanagari labels with modern Plus Jakarta Sans headings.
+ */
 export default function SectionHeading({
   eyebrow,
+  hindiLabel,
   title,
   description,
   align = 'center',
@@ -13,29 +18,42 @@ export default function SectionHeading({
 
   return (
     <Reveal
-      className={`${isCentered ? 'mx-auto text-center max-w-2xl' : 'max-w-xl'} ${className}`}
+      className={`${isCentered ? 'mx-auto max-w-2xl text-center' : 'max-w-xl'} ${className}`}
     >
-      {eyebrow && (
+      {(eyebrow || hindiLabel) && (
         <span
-          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] ${
+          className={`inline-flex flex-wrap items-center gap-2 rounded-[10px] px-3.5 py-1.5 text-[0.72rem] font-semibold tracking-[0.12em] ${
             isDark
-              ? 'border-white/20 bg-white/10 text-[#DCEBE1]'
-              : 'border-[#CFE2D5] bg-[#F1F6F2] text-[#145A43]'
+              ? 'station-plaque-dark bg-[#0B2C22]/85 text-[#F5EBD5]'
+              : 'station-plaque bg-[#F5EBD5]/75 text-[#103D30]'
           }`}
         >
           <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              isDark ? 'bg-[#DCEBE1]' : 'bg-[#145A43]'
-            }`}
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D5A84B]"
             aria-hidden="true"
           />
-          {eyebrow}
+          {hindiLabel && (
+            <span className="font-hindi text-[0.78rem] font-semibold tracking-[0.02em]">
+              {hindiLabel}
+            </span>
+          )}
+          {hindiLabel && eyebrow && (
+            <span
+              className={`h-3 w-[1px] ${
+                isDark ? 'bg-[#D5A84B]/45' : 'bg-[#145A43]/30'
+              }`}
+              aria-hidden="true"
+            />
+          )}
+          {eyebrow && (
+            <span className="uppercase">{eyebrow}</span>
+          )}
         </span>
       )}
 
       <h2
-        className={`mt-4 font-display text-[2rem] leading-[1.14] font-bold tracking-[-0.03em] sm:text-[2.45rem] lg:text-[2.7rem] ${
-          isDark ? 'text-white' : 'text-[#103D30]'
+        className={`mt-4 font-display text-[2rem] leading-[1.15] font-semibold tracking-[-0.028em] sm:text-[2.45rem] lg:text-[2.7rem] ${
+          isDark ? 'text-[#F5EBD5]' : 'text-[#103D30]'
         }`}
       >
         {title}
@@ -43,8 +61,8 @@ export default function SectionHeading({
 
       {description && (
         <p
-          className={`mt-4 text-[1rem] leading-[1.68] sm:text-[1.06rem] ${
-            isDark ? 'text-[#DCEBE1]/85' : 'text-[#66756C]'
+          className={`mt-4 text-[1rem] leading-[1.7] sm:text-[1.06rem] ${
+            isDark ? 'text-[#F5EBD5]/82' : 'text-[#586960]'
           }`}
         >
           {description}

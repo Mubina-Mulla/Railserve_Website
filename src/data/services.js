@@ -1,188 +1,194 @@
 /**
- * Central configuration for RailEase company details & service portfolio.
+ * Central configuration for RailEase company details & 6-service Coming Soon portfolio.
  *
- * IMPORTANT GOVERNANCE RULES:
- * 1. Never mark a service as "Available" without explicit company approval.
- * 2. Setting `enabled: true` alone does NOT publish a service as live or bookable.
+ * GOVERNANCE RULES:
+ * 1. All 6 services display "Coming Soon" until explicitly approved AND launched.
+ * 2. Setting `enabled: true` alone does NOT make a service live or bookable.
  *    Both `status: "AVAILABLE"` AND `companyApproved: true` are required.
- * 3. All UI labels and badges are strictly within the green, white, and neutral palette.
+ * 3. No active booking, ordering, menus, rates, prescriptions, medical details,
+ *    PNR lookup, or live tracking in this pre-launch release.
  */
 
 export const COMPANY_INFO = {
   brandName: 'RailEase',
   legalName: 'JT RailEase Technologies Private Limited',
   tagline: 'One Platform. Multiple Railway Services.',
+  heroHeadline: 'Aapka Safar, Ab Aur Aasaan.',
+  hindiTagline: 'आपका सफर, अब और आसान।',
+  trustLine: 'Safar aapka, sahulat hamari.',
   website: 'www.railease.in',
   websiteUrl: 'https://www.railease.in',
   email: 'info@railease.in',
   phoneDisplay: '+91 95898 38705',
   phoneHref: '+919589838705',
   copyrightYear: 2026,
-  statusDisclaimer:
-    'Service descriptions, launch status, operating locations, and availability are subject to company confirmation before publication.',
+  preLaunchDisclaimer:
+    'RailEase services are under development and will be introduced in phases, subject to applicable permissions and operational readiness.',
+  enquirySuccessMessage:
+    'Thank you for contacting RailEase. Your enquiry has been received. This is not a service booking or confirmation.',
 };
 
-/**
- * Editable status display dictionary.
- * Update label or tone here to reflect changes uniformly across the website.
- */
 export const SERVICE_STATUS_CONFIG = {
   AVAILABLE: {
     label: 'Available',
     shortLabel: 'Available',
     description: 'Confirmed and approved for passenger requests.',
-    badgeClass: 'bg-[#145A43] text-white border-[#145A43]',
-    dotClass: 'bg-[#DCEBE1]',
-  },
-  PENDING_CONFIRMATION: {
-    label: 'Pending company confirmation',
-    shortLabel: 'Pending Confirmation',
-    description:
-      'Primary planned service. Launch readiness and operational status remain pending official company confirmation.',
-    badgeClass: 'bg-[#DCEBE1] text-[#103D30] border-[#BDD6C6]',
-    dotClass: 'bg-[#145A43]',
+    badgeClass: 'bg-[#0E5A1E] text-white border-[#0E5A1E]',
+    dotClass: 'bg-white',
   },
   COMING_SOON: {
     label: 'Coming Soon',
     shortLabel: 'Coming Soon',
     description:
-      'Part of the planned RailEase service portfolio. Booking is not open yet.',
-    badgeClass: 'bg-[#F1F6F2] text-[#4E6055] border-[#DCEBE1]',
-    dotClass: 'bg-[#8A9990]',
+      'This service is currently under development and not open for booking yet. Launch timelines will be announced after company approval and operational readiness.',
+    badgeClass: 'bg-[#FEE2E2] text-[#991B1B] border-[#FEE2E2]',
+    dotClass: 'bg-[#C81E1E]',
   },
 };
 
-/**
- * Single source of truth for all five RailEase services.
- * Icon names map to Lucide React components inside components/ServiceIcon.jsx.
- */
 export const services = [
   {
     id: 'coolie-porter-booking',
     slug: 'coolie-porter-booking',
     title: 'Coolie / Porter Booking',
     shortLabel: 'Luggage Assistance',
-    description: 'Luggage assistance for eligible railway journeys and station services.',
+    hindiLabel: 'कुली / पोर्टर सहायता',
+    description:
+      'Planned luggage assistance and convenience for railway passengers.',
     longDescription:
-      'RailEase is planning a streamlined luggage assistance experience designed to help passengers request support for eligible railway journeys and station services. Current operational availability remains unpublished pending official company confirmation and required approvals.',
+      'RailEase is planning a simple, respectful luggage assistance concept designed to support everyday passengers and families during railway journeys. This service is currently Coming Soon—no booking, porter list, active rates, or station availability are published yet.',
     plannedHighlights: [
-      'Simple service overview for eligible stations and journeys',
-      'Clear request submission flow once officially approved',
-      'Transparent updates via approved communication channels',
-      'Dedicated passenger enquiry support through RailEase',
+      'Planned convenience concept for station luggage assistance',
+      'Designed to stay simple for families and senior citizens',
+      'No active booking, porter directory, or live rates in this release',
+      'Launch details will be shared only after official approval',
     ],
     icon: 'Luggage',
-    featured: true,
-    status: 'PENDING_CONFIRMATION',
+    status: 'COMING_SOON',
     companyApproved: false,
     enabled: false,
-    ctaLabel: 'Learn More',
+    ctaLabel: 'Details',
   },
   {
     id: 'food-on-seat',
     slug: 'food-on-seat',
     title: 'Food on Seat',
-    shortLabel: 'In-Journey Dining',
-    description: 'Discover food options and request delivery to the passenger’s seat.',
+    shortLabel: 'In-Coach Delivery',
+    hindiLabel: 'सीट पर भोजन',
+    description:
+      'Planned fresh food delivery concept for railway passengers.',
     longDescription:
-      'A planned convenience service enabling passengers to discover suitable food options and request delivery to their seat, subject to availability and future operational rollout.',
+      'RailEase envisions a convenient way for passengers to discover fresh meal options for their railway journeys in future phases. This service is currently Coming Soon—there is no live menu, cart, checkout, or delivery promise in this release.',
     plannedHighlights: [
-      'Browse planned food options for eligible journeys',
-      'Designed around clear passenger seat details',
-      'Status updates through approved channels when launched',
-      'Not currently open for ordering or live booking',
+      'Planned meal convenience concept tailored for train travel',
+      'Clear information without misleading ordering buttons',
+      'No live menu, pricing, shopping cart, or checkout yet',
+      'Subject to operational readiness and applicable permissions',
     ],
     icon: 'UtensilsCrossed',
-    featured: false,
     status: 'COMING_SOON',
     companyApproved: false,
     enabled: false,
-    ctaLabel: 'Learn More',
+    ctaLabel: 'Details',
   },
   {
-    id: 'grocery-essentials',
-    slug: 'grocery-essentials',
-    title: 'Grocery & Essentials',
-    shortLabel: 'Travel Necessities',
-    description: 'Selected daily-use essentials for eligible railway journeys.',
+    id: 'grocery-travel-essentials',
+    slug: 'grocery-travel-essentials',
+    title: 'Grocery & Travel Essentials',
+    shortLabel: 'Journey Essentials',
+    hindiLabel: 'ज़रूरी सामान',
+    description:
+      'Illustrative examples: water, snacks, fruit, milk and travel essentials.',
     longDescription:
-      'RailEase aims to simplify access to selected daily-use travel essentials for eligible railway journeys through one connected platform once operational readiness is confirmed.',
+      'A planned travel-essentials concept covering everyday items such as drinking water, snacks, fresh fruit, milk, and basic comfort items. This service is currently Coming Soon—no shopping or ordering functionality is active.',
     plannedHighlights: [
-      'Curated categories of everyday travel necessities',
-      'Unified enquiry and future request experience',
-      'Clear availability notices prior to launch',
-      'Currently marked Coming Soon for informational preview',
+      'Illustrative examples: water, snacks, fruit, milk & travel items',
+      'Built around practical comfort for long-distance families',
+      'No shopping cart, pricing, or online ordering active yet',
+      'Will be introduced in phases after company approval',
     ],
     icon: 'ShoppingBag',
-    featured: false,
     status: 'COMING_SOON',
     companyApproved: false,
     enabled: false,
-    ctaLabel: 'Learn More',
+    ctaLabel: 'Details',
   },
   {
-    id: 'parcel-pickup',
-    slug: 'parcel-pickup',
-    title: 'Parcel Pickup',
-    shortLabel: 'Doorstep Collection',
-    description: 'Request pickup of eligible parcels from supported locations.',
+    id: 'wheelchair-assistance',
+    slug: 'wheelchair-assistance',
+    title: 'Wheelchair Assistance',
+    shortLabel: 'Mobility Support',
+    hindiLabel: 'व्हीलचेयर सहायता',
+    description:
+      'Planned assistance for senior citizens and passengers with reduced mobility.',
     longDescription:
-      'A planned railway support service allowing customers to request pickup of eligible parcels from supported locations as part of the broader RailEase portfolio.',
+      'RailEase aims to support a dignified, welcoming railway experience for senior citizens and passengers with reduced mobility. This service is currently Coming Soon—there is no reservation form or live availability calendar.',
     plannedHighlights: [
-      'Structured pickup enquiry for eligible parcels',
-      'Coverage limited to future supported locations',
-      'Status communication via approved channels',
-      'No live pickup booking active in this release',
+      'Focused on dignified support for seniors and mobility needs',
+      'Welcoming, easy-to-read experience for accompanying family',
+      'No reservation system or availability calendar active yet',
+      'Introduced only after required permissions and readiness',
     ],
-    icon: 'PackagePlus',
-    featured: false,
+    icon: 'Accessibility',
     status: 'COMING_SOON',
     companyApproved: false,
     enabled: false,
-    ctaLabel: 'Learn More',
+    ctaLabel: 'Details',
   },
   {
-    id: 'parcel-drop-delivery',
-    slug: 'parcel-drop-delivery',
-    title: 'Parcel Drop / Delivery',
-    shortLabel: 'Destination Handover',
-    description: 'Arrange delivery of eligible parcels to supported destinations.',
+    id: 'medicine-request',
+    slug: 'medicine-request',
+    title: 'Medicine Request',
+    shortLabel: 'Future Care Concept',
+    hindiLabel: 'दवाई सहायता अवधारणा',
+    description:
+      'Exploring a future medicine-request concept for passenger convenience.',
     longDescription:
-      'Designed to complement Parcel Pickup, this planned service will help arrange delivery of eligible parcels to supported destinations once launch approvals are complete.',
+      'RailEase is evaluating a future passenger-care concept for medicine requests during railway travel. Please note that this website does NOT collect medicine names, prescriptions, or personal health details—this page is strictly informational.',
     plannedHighlights: [
-      'Streamlined destination delivery request planning',
-      'Subject to supported routes and eligibility guidelines',
-      'Clear handover updates through approved channels',
-      'Currently in planning stage (Coming Soon)',
+      'Informational overview of a future passenger-care concept',
+      'Strictly no collection of medicine names or prescriptions',
+      'No personal health or medical information is requested',
+      'Subject to full regulatory permissions and readiness',
     ],
-    icon: 'Truck',
-    featured: false,
+    icon: 'HeartPulse',
     status: 'COMING_SOON',
     companyApproved: false,
     enabled: false,
-    ctaLabel: 'Learn More',
+    ctaLabel: 'Details',
+  },
+  {
+    id: 'parcel-pickup-and-drop',
+    slug: 'parcel-pickup-and-drop',
+    title: 'Parcel Pickup & Drop',
+    shortLabel: 'Parcel Convenience',
+    hindiLabel: 'पार्सल पिकअप व ड्रॉप',
+    description:
+      'Planned parcel convenience concept for future railway journeys.',
+    longDescription:
+      'A planned parcel pickup and drop convenience concept intended to simplify coordination in future phases. This service is currently Coming Soon—there is no parcel acceptance, booking, tracking, or delivery-time promise on this website.',
+    plannedHighlights: [
+      'Unified informational concept for future parcel pickup & drop',
+      'No parcel acceptance, content listing, or live booking',
+      'No tracking or guaranteed delivery timelines published yet',
+      'Subject to operational readiness and company confirmation',
+    ],
+    icon: 'Package',
+    status: 'COMING_SOON',
+    companyApproved: false,
+    enabled: false,
+    ctaLabel: 'Details',
   },
 ];
 
-/**
- * Safely resolves the visible status for any service.
- * Prevents accidentally marking a service "Available" without `companyApproved === true`.
- */
 export function resolveServiceStatus(service) {
   if (!service) return SERVICE_STATUS_CONFIG.COMING_SOON;
   if (service.status === 'AVAILABLE' && service.companyApproved === true) {
     return SERVICE_STATUS_CONFIG.AVAILABLE;
   }
-  if (service.status === 'PENDING_CONFIRMATION' || service.status === 'AVAILABLE') {
-    return SERVICE_STATUS_CONFIG.PENDING_CONFIRMATION;
-  }
   return SERVICE_STATUS_CONFIG.COMING_SOON;
 }
 
-/**
- * Explicitly determines whether a service can accept live bookings.
- * In this informational release, always false unless strictly approved AND enabled.
- */
 export function isServiceBookable(service) {
   return (
     Boolean(service) &&

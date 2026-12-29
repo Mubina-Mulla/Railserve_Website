@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../sections/Hero';
 import Services from '../sections/Services';
-import HowItWorks from '../sections/HowItWorks';
 import About from '../sections/About';
+import HowItWorks from '../sections/HowItWorks';
 import Contact from '../sections/Contact';
 import { COMPANY_INFO } from '../data/services';
 
@@ -31,8 +31,8 @@ export default function Home() {
     <main id="main-content">
       <Hero />
       <Services />
-      <HowItWorks />
       <About />
+      <HowItWorks />
       <Contact preselectedService={preselectedService} />
     </main>
   );

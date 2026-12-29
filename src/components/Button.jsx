@@ -2,19 +2,17 @@ import { Link } from 'react-router-dom';
 
 const VARIANTS = {
   primary:
-    'bg-[#145A43] text-white border border-[#145A43] hover:bg-[#103D30] hover:border-[#103D30] shadow-[0_6px_18px_-6px_rgba(20,90,67,0.45)] hover:shadow-[0_10px_24px_-8px_rgba(16,61,48,0.52)]',
+    'bg-[#0E5A1E] text-white border border-[#0E5A1E] hover:bg-[#0A4215] hover:border-[#0A4215]',
   secondary:
-    'bg-white text-[#145A43] border border-[#CFE2D5] hover:bg-[#F1F6F2] hover:border-[#145A43]/40 shadow-[0_2px_8px_-4px_rgba(16,61,48,0.1)]',
-  ghostLight:
-    'bg-white/10 text-white border border-white/25 hover:bg-white/20 hover:border-white/40',
-  soft:
-    'bg-[#DCEBE1] text-[#103D30] border border-[#CFE2D5] hover:bg-[#CFE2D5]',
+    'bg-white text-[#1A1C19] border border-[#DEDAD0] hover:bg-[#F7F5F0]',
+  danger:
+    'bg-[#C81E1E] text-white border border-[#C81E1E] hover:bg-[#991B1B]',
 };
 
 const SIZES = {
-  sm: 'px-4 py-2 text-sm rounded-[10px]',
-  md: 'px-6 py-3 text-[0.94rem] rounded-[12px]',
-  lg: 'px-7 py-3.5 text-[0.98rem] rounded-[14px]',
+  sm: 'px-4 py-2 text-[13px] rounded-[8px]',
+  md: 'px-5 py-2.5 text-[14px] rounded-[8px]',
+  lg: 'px-6 py-3.5 text-[14px] rounded-[8px]',
 };
 
 export default function Button({
@@ -29,7 +27,7 @@ export default function Button({
   disabled = false,
   ...rest
 }) {
-  const baseClasses = `group inline-flex items-center justify-center gap-2 font-semibold tracking-[-0.01em] transition-all duration-300 ease-premium cursor-pointer active:scale-[0.985] disabled:opacity-60 disabled:pointer-events-none ${VARIANTS[variant] ?? VARIANTS.primary} ${SIZES[size] ?? SIZES.md} ${className}`;
+  const baseClasses = `group inline-flex items-center justify-center gap-2 font-semibold tracking-[0.2px] transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:pointer-events-none ${VARIANTS[variant] ?? VARIANTS.primary} ${SIZES[size] ?? SIZES.md} ${className}`;
 
   if (to) {
     return (

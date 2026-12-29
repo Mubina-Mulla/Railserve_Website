@@ -1,85 +1,106 @@
-import { ArrowRight, Info, MessageSquare } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
-import ServiceCard from '../components/ServiceCard';
+import { Link } from 'react-router-dom';
+import { Info, ArrowRight } from 'lucide-react';
+import ServiceIcon from '../components/ServiceIcon';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal';
-import { COMPANY_INFO, services } from '../data/services';
+import { resolveServiceStatus, services } from '../data/services';
+import { SERVICE_IMAGES } from '../data/serviceImages';
 
 export default function Services() {
-  const scrollToContact = () => {
-    const el = document.getElementById('contact');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <section
       id="services"
-      className="relative bg-white py-20 sm:py-24 lg:py-28"
+      className="flex min-h-[calc(100svh-73px)] items-center bg-white py-12 md:py-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <SectionHeading
-          eyebrow="Our Services"
-          title="Planned Services on One Connected Platform"
-          description="Explore the five railway convenience and support services being prepared under RailEase. Clear status labels indicate what is pending confirmation and what is coming soon."
-        />
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6">
+        {/* Header Row with Bottom Hairline Rule */}
+        <Reveal className="flex flex-col justify-between gap-4 border-b border-[#DEDAD0] pb-6 md:flex-row md:items-end">
+          <div className="flex max-w-2xl flex-col gap-1">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.6px] text-[#C81E1E]">
+              Passenger &amp; Parcel Portfolio
+            </span>
+            <h2 className="font-display text-[28px] leading-[34px] font-bold tracking-[-0.2px] text-[#1A1C19] md:text-[36px] md:leading-[44px]">
+              Our Planned Railway Services
+            </h2>
+            <p className="mt-1 text-[16px] leading-[24px] text-[#4B524A] text-pretty">
+              Six essential journey services designed for Indian railway
+              passengers. All services are currently in pre-launch preparation
+              and not yet open for booking.
+            </p>
+          </div>
 
-        {/* Responsive 3x2 grid — all 5 service cards + 1 balanced enquiry card */}
-        <StaggerGroup
-          stagger={0.11}
-          className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
-        >
-          {services.map((service) => (
-            <StaggerItem key={service.id} className="h-full">
-              <ServiceCard service={service} />
-            </StaggerItem>
-          ))}
-
-          {/* Balanced 6th companion card for enquiries (not a booking card) */}
-          <StaggerItem className="h-full">
-            <aside className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] border border-[#145A43] bg-[#103D30] p-7 text-white shadow-[0_18px_42px_-20px_rgba(16,61,48,0.45)] transition-all duration-300 ease-premium hover:-translate-y-1.5 hover:shadow-[0_26px_52px_-20px_rgba(16,61,48,0.55)]">
-              <div
-                className="pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full bg-[#145A43]/70 transition-transform duration-500 ease-premium group-hover:scale-110"
-                aria-hidden="true"
-              />
-              <div className="relative">
-                <div className="flex h-13 w-13 items-center justify-center rounded-[14px] border border-white/15 bg-white/10 text-[#DCEBE1]">
-                  <MessageSquare className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-                <p className="mt-6 text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-[#DCEBE1]/80">
-                  General Enquiries
-                </p>
-                <h3 className="mt-1.5 font-display text-[1.28rem] leading-[1.25] font-bold tracking-[-0.02em] text-white">
-                  Interested in RailEase?
-                </h3>
-                <p className="mt-3 text-[0.95rem] leading-[1.65] text-[#DCEBE1]/82">
-                  Have a question about our upcoming railway services or want to
-                  register your interest? Send our team an enquiry directly.
-                </p>
-              </div>
-
-              <div className="relative mt-7 border-t border-white/15 pt-4">
-                <button
-                  type="button"
-                  onClick={scrollToContact}
-                  className="inline-flex cursor-pointer items-center gap-2 text-[0.9rem] font-semibold text-white transition-colors hover:text-[#DCEBE1]"
-                >
-                  Submit an Enquiry
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-300 ease-premium group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            </aside>
-          </StaggerItem>
-        </StaggerGroup>
-
-        {/* Transparent governance note */}
-        <Reveal delay={0.18} className="mt-10">
-          <div className="mx-auto flex max-w-3xl items-start gap-3 rounded-[16px] border border-[#DCEBE1] bg-[#F1F6F2] px-5 py-4 text-[0.86rem] leading-[1.6] text-[#4E5F55] sm:items-center sm:justify-center">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#145A43] sm:mt-0" aria-hidden="true" />
-            <p>{COMPANY_INFO.statusDisclaimer}</p>
+          <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-[12px] border border-[#DEDAD0] bg-white px-3.5 py-2 md:self-auto">
+            <Info className="h-[18px] w-[18px] text-[#0E5A1E]" aria-hidden="true" />
+            <span className="text-[12px] font-semibold tracking-[0.3px] text-[#1A1C19]">
+              Informational Preview Only
+            </span>
           </div>
         </Reveal>
+
+        {/* Clean 3x2 Equal-Height Card Grid — ALL 6 Services Coming Soon */}
+        <StaggerGroup
+          stagger={0.07}
+          className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {services.map((service) => {
+            const statusInfo = resolveServiceStatus(service);
+            const image = SERVICE_IMAGES[service.slug];
+
+            return (
+              <StaggerItem key={service.id} className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-[#DEDAD0] bg-white shadow-sm transition-shadow duration-150 hover:shadow-md">
+                  <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#F1EFE9]">
+                    {image && (
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        width={640}
+                        height={360}
+                        loading="lazy"
+                        decoding="async"
+                        className={`block h-full w-full object-cover transition-transform duration-500 ease-premium group-hover:scale-[1.03] ${
+                          image.position || 'object-center'
+                        }`}
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between gap-3 p-5">
+                    <div className="flex flex-col gap-2">
+                      <header className="flex min-h-[32px] items-start justify-between gap-3">
+                        <h3 className="font-display text-[20px] leading-[26px] font-semibold text-[#1A1C19]">
+                          {service.title}
+                        </h3>
+                        <span
+                          role="status"
+                          className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${statusInfo.badgeClass}`}
+                        >
+                          {statusInfo.label}
+                        </span>
+                      </header>
+                      <p className="text-[14px] leading-[20px] text-[#4B524A] text-pretty">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-[#DEDAD0] pt-3">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0E5A1E]">
+                        <ServiceIcon name={service.icon} className="h-4 w-4" strokeWidth={1.8} />
+                        <span>{service.shortLabel}</span>
+                      </span>
+                      <Link
+                        to={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#4B524A] transition-colors hover:text-[#0E5A1E]"
+                      >
+                        <span>Details</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#C81E1E]" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </div>
     </section>
   );

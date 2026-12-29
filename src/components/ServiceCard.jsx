@@ -2,85 +2,102 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import ServiceIcon from './ServiceIcon';
 import { resolveServiceStatus, isServiceBookable } from '../data/services';
+import { SERVICE_IMAGES } from '../data/serviceImages';
 
 /**
- * Reusable Service Card driven by central configuration in src/data/services.js.
+ * Reusable Indian Railway-inspired Service Card driven by src/data/services.js.
  * Coming Soon & Pending services never display booking controls.
  */
 export default function ServiceCard({ service }) {
   const statusInfo = resolveServiceStatus(service);
   const bookable = isServiceBookable(service);
   const isFeatured = service.featured;
+  const image = SERVICE_IMAGES[service.slug];
 
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] border bg-white p-7 transition-all duration-300 ease-premium hover:-translate-y-1.5 ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[20px] border bg-white transition-all duration-300 ease-premium hover:-translate-y-1.5 ${
         isFeatured
-          ? 'border-[#BDD6C6] shadow-[0_12px_34px_-18px_rgba(16,61,48,0.22)] hover:border-[#145A43]/45 hover:shadow-[0_24px_48px_-20px_rgba(16,61,48,0.28)]'
-          : 'border-[#DCEBE1] shadow-[var(--shadow-card)] hover:border-[#145A43]/35 hover:shadow-[var(--shadow-card-hover)]'
+          ? 'border-[#D5A84B]/70 shadow-[0_14px_36px_-18px_rgba(16,61,48,0.24)] hover:border-[#D5A84B] hover:shadow-[0_26px_52px_-20px_rgba(16,61,48,0.3)]'
+          : 'border-[#E5DAC1] shadow-[var(--shadow-card)] hover:border-[#D5A84B]/75 hover:shadow-[var(--shadow-card-hover)]'
       }`}
     >
-      {/* Subtle top-right ambient radial hover accent */}
-      <div
-        className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[#DCEBE1]/0 transition-all duration-500 ease-premium group-hover:bg-[#DCEBE1]/55"
-        aria-hidden="true"
-      />
+      {/* Top Railway-Inspired Editorial Photograph */}
+      {image && (
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#103D30]">
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={800}
+            height={500}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-premium group-hover:scale-[1.05]"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#103D30]/65 via-[#103D30]/12 to-transparent"
+            aria-hidden="true"
+          />
 
-      {/* Header row: Icon + Status Pill */}
-      <div className="relative flex flex-wrap items-start justify-between gap-3">
-        <div
-          className={`flex h-13 w-13 items-center justify-center rounded-[14px] border transition-all duration-300 ease-premium group-hover:scale-[1.04] ${
-            isFeatured
-              ? 'border-[#145A43]/15 bg-[#145A43] text-white'
-              : 'border-[#DCEBE1] bg-[#F1F6F2] text-[#145A43] group-hover:border-[#145A43]/20 group-hover:bg-[#145A43] group-hover:text-white'
-          }`}
-        >
-          <ServiceIcon name={service.icon} className="h-6 w-6" strokeWidth={1.75} />
+          {/* Crisp floating Lucide icon */}
+          <div
+            className={`absolute bottom-3.5 left-3.5 flex h-11 w-11 items-center justify-center rounded-[12px] border shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] transition-transform duration-300 ease-premium group-hover:scale-105 ${
+              isFeatured
+                ? 'border-[#D5A84B] bg-[#D5A84B] text-[#103D30]'
+                : 'border-[#D5A84B]/45 bg-[#145A43]/95 text-[#F5EBD5]'
+            }`}
+          >
+            <ServiceIcon name={service.icon} className="h-5 w-5" strokeWidth={1.8} />
+          </div>
+        </div>
+      )}
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-6">
+        {/* Status Pill */}
+        <div>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.71rem] font-semibold leading-snug tracking-[0.01em] ${statusInfo.badgeClass}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusInfo.dotClass}`}
+              aria-hidden="true"
+            />
+            {statusInfo.label}
+          </span>
         </div>
 
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.72rem] font-semibold leading-tight tracking-[0.01em] ${statusInfo.badgeClass}`}
-        >
-          <span
-            className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusInfo.dotClass}`}
-            aria-hidden="true"
-          />
-          {statusInfo.label}
-        </span>
-      </div>
-
-      {/* Category & Title */}
-      <div className="relative mt-6 flex-1">
-        <p className="text-[0.74rem] font-semibold uppercase tracking-[0.11em] text-[#66756C]">
-          {service.shortLabel}
+        {/* Hindi + English Title */}
+        <p className="font-hindi mt-4 text-[0.76rem] font-medium text-[#8F6B20]">
+          {service.hindiLabel}
         </p>
-        <h3 className="mt-1.5 font-display text-[1.28rem] leading-[1.25] font-bold tracking-[-0.02em] text-[#103D30]">
+        <h3 className="mt-1 font-display text-[1.24rem] leading-[1.25] font-semibold tracking-[-0.02em] text-[#103D30]">
           {service.title}
         </h3>
-        <p className="mt-3 text-[0.95rem] leading-[1.65] text-[#66756C]">
+        <p className="mt-2.5 flex-1 text-[0.94rem] leading-[1.65] text-[#586960]">
           {service.description}
         </p>
-      </div>
 
-      {/* Footer action — informational Learn More only unless strictly approved */}
-      <div className="relative mt-7 flex items-center justify-between border-t border-[#EDF3EF] pt-4">
-        <Link
-          to={`/services/${service.slug}`}
-          className="inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-[#145A43] transition-colors duration-200 hover:text-[#103D30]"
-          aria-label={`${service.ctaLabel} about ${service.title}`}
-        >
-          <span className="link-underline">{service.ctaLabel}</span>
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-300 ease-premium group-hover:translate-x-1"
-            aria-hidden="true"
-          />
-        </Link>
+        {/* Footer Action */}
+        <div className="mt-6 flex items-center justify-between border-t border-[#EFE8D6] pt-4">
+          <Link
+            to={`/services/${service.slug}`}
+            className="inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-[#145A43] transition-colors duration-200 hover:text-[#103D30]"
+            aria-label={`${service.ctaLabel} about ${service.title}`}
+          >
+            <span className="link-underline">{service.ctaLabel}</span>
+            <ArrowRight
+              className="h-4 w-4 text-[#D5A84B] transition-transform duration-300 ease-premium group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
 
-        {/* {!bookable && (
-          <span className="text-[0.72rem] font-medium text-[#8A9990]">
-            Info preview
-          </span>
-        )} */}
+          {!bookable && (
+            <span className="text-[0.72rem] font-medium text-[#7C8D84]">
+              Info only
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );

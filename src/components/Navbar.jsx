@@ -1,21 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import RailEaseLogo from './RailEaseLogo';
-import Button from './Button';
+import { Menu, X, Phone, Mail, Globe, Clock } from 'lucide-react';
+import { COMPANY_INFO } from '../data/services';
 import { PREMIUM_EASE } from './Reveal';
 
 const NAV_LINKS = [
   { label: 'Home', hash: 'home' },
-  { label: 'Services', hash: 'services' },
-  { label: 'How It Works', hash: 'how-it-works' },
   { label: 'About Us', hash: 'about' },
-  { label: 'Contact', hash: 'contact' },
+  { label: 'Our Services', hash: 'services' },
+  { label: 'Contact Us', hash: 'contact' },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const location = useLocation();
@@ -24,16 +21,8 @@ export default function Navbar() {
   const isHome = location.pathname === '/';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Scroll-spy for active link highlight on home page
-  useEffect(() => {
     if (!isHome) {
-      setActiveSection('services');
+      setActiveSection(location.pathname.startsWith('/services/') ? 'services' : '');
       return;
     }
 
@@ -47,7 +36,7 @@ export default function Navbar() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: '-28% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
+      { rootMargin: '-28% 0px -55% 0px', threshold: [0.08, 0.25, 0.55] }
     );
 
     sectionIds.forEach((id) => {
@@ -56,9 +45,8 @@ export default function Navbar() {
     });
 
     return () => observer.disconnect();
-  }, [isHome]);
+  }, [isHome, location.pathname]);
 
-  // Close mobile drawer on Escape
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e) => {
@@ -66,18 +54,6 @@ export default function Navbar() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
-
-  // Lock body scroll while mobile drawer is open
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [mobileOpen]);
 
   const handleNavClick = (hash) => {
@@ -94,134 +70,143 @@ export default function Navbar() {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ease-premium ${
-        scrolled || mobileOpen
-          ? 'border-b border-[#DCEBE1] bg-white/95 shadow-[0_8px_30px_-18px_rgba(16,61,48,0.22)] backdrop-blur-md'
-          : 'border-b border-[#E7EFEA] bg-white/90 backdrop-blur-sm'
-      }`}
-    >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        {/* Brand Logo */}
-        <Link
-          to="/"
-          onClick={() => {
-            setMobileOpen(false);
-            if (isHome) {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }}
-          className="rounded-lg focus-visible:outline-offset-4"
-          aria-label="RailEase Home"
-        >
-          <RailEaseLogo variant="dark" size={50} />
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((item) => {
-            const isActive = activeSection === item.hash;
-            return (
-              <button
-                key={item.hash}
-                type="button"
-                onClick={() => handleNavClick(item.hash)}
-                className={`relative cursor-pointer rounded-lg px-3.5 py-2 text-[0.92rem] font-medium transition-colors duration-200 ${
-                  isActive
-                    ? 'text-[#145A43]'
-                    : 'text-[#4B5B52] hover:bg-[#F1F6F2] hover:text-[#103D30]'
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[#145A43]"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Desktop CTA */}
-        <div className="hidden md:block">
-          <Button
-            size="sm"
-            onClick={() => handleNavClick('contact')}
-            className="px-5 py-2.5"
-          >
-            Contact Us
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-premium group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Button>
+    <>
+      {/* Top Information Bar */}
+      <div className="border-b border-[#0A4215] bg-[#0E5A1E] text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-6 py-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#FEE2E2]" aria-hidden="true" />
+            <span className="text-[12px] font-semibold uppercase tracking-[0.4px]">
+              {COMPANY_INFO.legalName}
+            </span>
+          </div>
+          <div className="tabular-nums flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] font-semibold">
+            <a
+              href={`tel:${COMPANY_INFO.phoneHref}`}
+              className="inline-flex items-center gap-1.5 hover:underline"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{COMPANY_INFO.phoneDisplay}</span>
+            </a>
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              className="inline-flex items-center gap-1.5 hover:underline"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{COMPANY_INFO.email}</span>
+            </a>
+            <span className="hidden items-center gap-1.5 sm:inline-flex">
+              <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{COMPANY_INFO.website}</span>
+            </span>
+          </div>
         </div>
-
-        {/* Mobile Hamburger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] border border-[#DCEBE1] bg-[#F1F6F2] text-[#103D30] transition-colors hover:bg-[#DCEBE1] md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: PREMIUM_EASE }}
-            className="overflow-hidden border-t border-[#DCEBE1] bg-white md:hidden"
+      {/* Clean White Sticky Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-[#DEDAD0] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+          <Link
+            to="/"
+            onClick={() => {
+              setMobileOpen(false);
+              if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex min-w-0 items-center gap-3.5"
+            aria-label="RailEase Home"
           >
-            <nav
-              aria-label="Mobile navigation"
-              className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-5"
+            <img
+              src="/logo.png"
+              alt="RailEase Logo"
+              width={48}
+              height={48}
+              className="h-12 w-12 shrink-0 rounded-full border border-[#DEDAD0] bg-white object-contain"
+            />
+            <div className="flex min-w-0 flex-col">
+              <span className="font-display text-[20px] leading-tight font-semibold text-[#0E5A1E]">
+                {COMPANY_INFO.brandName}
+              </span>
+              <span className="truncate text-[12px] font-semibold tracking-[0.2px] text-[#4B524A]">
+                {COMPANY_INFO.tagline}
+              </span>
+            </div>
+          </Link>
+
+          <nav aria-label="Primary Navigation" className="hidden items-center gap-8 md:flex">
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.hash;
+              return (
+                <button
+                  key={item.hash}
+                  type="button"
+                  onClick={() => handleNavClick(item.hash)}
+                  className={`cursor-pointer text-[14px] font-semibold tracking-[0.2px] transition-colors duration-150 ${
+                    isActive
+                      ? 'text-[#0E5A1E]'
+                      : 'text-[#1A1C19] hover:text-[#0E5A1E]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <span
+              role="status"
+              className="hidden items-center gap-1.5 rounded-full bg-[#FEE2E2] px-3 py-1 text-[12px] font-semibold tracking-[0.3px] text-[#991B1B] sm:inline-flex"
             >
-              {NAV_LINKS.map((item, idx) => {
-                const isActive = activeSection === item.hash;
-                return (
-                  <motion.button
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Coming Soon</span>
+            </span>
+
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[8px] border border-[#DEDAD0] bg-[#FAF7F0] text-[#0E5A1E] transition-colors hover:bg-[#FEE2E2] hover:text-[#991B1B] md:hidden"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              id="mobile-menu"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: PREMIUM_EASE }}
+              className="overflow-hidden border-t border-[#DEDAD0] bg-white md:hidden"
+            >
+              <nav aria-label="Mobile Navigation" className="flex flex-col px-6 py-4">
+                <span className="mb-3 inline-flex items-center gap-1.5 self-start rounded-full bg-[#FEE2E2] px-3 py-1 text-[12px] font-semibold text-[#991B1B]">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  Coming Soon
+                </span>
+                {NAV_LINKS.map((item, idx) => (
+                  <button
                     key={item.hash}
                     type="button"
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.04, duration: 0.25 }}
                     onClick={() => handleNavClick(item.hash)}
-                    className={`flex w-full cursor-pointer items-center justify-between rounded-[12px] px-4 py-3 text-left text-[0.98rem] font-semibold transition-colors ${
-                      isActive
-                        ? 'bg-[#F1F6F2] text-[#145A43]'
-                        : 'text-[#2D3E35] hover:bg-[#F1F6F2]'
-                    }`}
+                    className={`cursor-pointer py-2.5 text-left text-[15px] font-semibold transition-colors ${
+                      idx < NAV_LINKS.length - 1 ? 'border-b border-[#DEDAD0]' : ''
+                    } ${activeSection === item.hash ? 'text-[#0E5A1E]' : 'text-[#1A1C19]'}`}
                   >
                     {item.label}
-                    {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-[#145A43]" aria-hidden="true" />
-                    )}
-                  </motion.button>
-                );
-              })}
-
-              <div className="mt-4 border-t border-[#EDF3EF] pt-4">
-                <Button
-                  className="w-full"
-                  onClick={() => handleNavClick('contact')}
-                >
-                  Contact Us
-                  <ArrowUpRight className="h-4 w-4" />
-                </Button>
-              </div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+                  </button>
+                ))}
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }
