@@ -21,14 +21,14 @@ export default function Hero() {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.9, ease: PREMIUM_EASE }}
           src={heroTrain}
-          alt="Indian passenger train stopped at an Indian railway station platform in morning sunlight"
-          width={1440}
-          height={810}
+          alt="Real Vande Bharat Express curving through lush green Indian countryside"
+          width={1600}
+          height={1067}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_48%]"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B3D15]/95 via-[#0B3D15]/80 to-[#0B3D15]/35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B3D15]/92 via-[#0B3D15]/62 to-[#0B3D15]/12"
           aria-hidden="true"
         />
 

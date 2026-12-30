@@ -14,12 +14,12 @@ export default function About() {
           <div className="h-full overflow-hidden rounded-[16px] border border-[#DEDAD0] bg-white shadow-sm">
             <img
               src={aboutStation}
-              alt="Indian railway station waiting area and platform canopy with passengers"
-              width={942}
-              height={562}
+              alt="Real Indian Railways station platform at Howrah Junction with a WAP-7 locomotive, red-shirted porters, and waiting passengers"
+              width={1280}
+              height={960}
               loading="lazy"
               decoding="async"
-              className="block h-[360px] w-full object-cover object-[50%_58%] sm:h-[440px] lg:h-full lg:min-h-[540px]"
+              className="block h-[360px] w-full object-cover object-[42%_52%] sm:h-[440px] lg:h-full lg:min-h-[540px]"
             />
           </div>
         </Reveal>
