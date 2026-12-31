@@ -107,15 +107,15 @@ export default function ServiceDetail() {
               </div>
             </div>
 
-            <aside className="space-y-4 lg:col-span-5">
+            <aside className="mx-auto w-full max-w-[500px] space-y-4 lg:col-span-5 lg:ml-auto lg:mr-0">
               {image && (
                 <div className="overflow-hidden rounded-[12px] border border-[#DEDAD0] bg-white shadow-sm">
                   <img
                     src={image.src}
                     alt={image.alt}
-                    width={640}
-                    height={360}
-                    className={`block aspect-[16/9] w-full object-cover ${
+                    width={image.width || 500}
+                    height={image.height || 500}
+                    className={`block aspect-square w-full object-cover ${
                       image.position || 'object-center'
                     }`}
                   />

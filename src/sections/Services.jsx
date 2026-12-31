@@ -48,13 +48,13 @@ export default function Services() {
             return (
               <StaggerItem key={service.id} className="h-full">
                 <article className="group flex h-full flex-col overflow-hidden rounded-[12px] border border-[#DEDAD0] bg-white shadow-sm transition-shadow duration-150 hover:shadow-md">
-                  <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#F1EFE9]">
+                  <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-[#F1EFE9]">
                     {image && (
                       <img
                         src={image.src}
                         alt={image.alt}
-                        width={640}
-                        height={360}
+                        width={image.width || 500}
+                        height={image.height || 500}
                         loading="lazy"
                         decoding="async"
                         className={`block h-full w-full object-cover transition-transform duration-500 ease-premium group-hover:scale-[1.03] ${

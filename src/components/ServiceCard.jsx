@@ -24,12 +24,12 @@ export default function ServiceCard({ service }) {
     >
       {/* Top Railway-Inspired Editorial Photograph */}
       {image && (
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#103D30]">
+        <div className="relative aspect-square w-full overflow-hidden bg-[#103D30]">
           <img
             src={image.src}
             alt={image.alt}
-            width={800}
-            height={500}
+            width={image.width || 500}
+            height={image.height || 500}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover object-center transition-transform duration-700 ease-premium group-hover:scale-[1.05]"
